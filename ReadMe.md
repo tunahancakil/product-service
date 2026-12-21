@@ -38,4 +38,4 @@ This project is a Spring Boot application for managing products, orders, order i
 3. Build and run the project:
 
    ```sh
-   ./gradlew bootRun
+   mvn spring-boot:run

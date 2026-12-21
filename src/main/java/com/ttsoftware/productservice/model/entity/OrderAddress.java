@@ -4,9 +4,9 @@ import jakarta.persistence.*;
 import lombok.Getter;
 import lombok.NoArgsConstructor;
 import lombok.Setter;
-import org.hibernate.annotations.ResultCheckStyle;
+import org.hibernate.jdbc.Expectation;
 import org.hibernate.annotations.SQLDelete;
-import org.hibernate.annotations.Where;
+import org.hibernate.annotations.SQLRestriction;
 
 import java.time.LocalDateTime;
 
@@ -14,9 +14,9 @@ import java.time.LocalDateTime;
 @Setter
 @Entity
 @NoArgsConstructor
-@Where(clause = "is_deleted = 0")
+@SQLRestriction("is_deleted = 0")
 @Table(name = "ORDER_ADDRESS", schema = "TOPTANCICEK")
-@SQLDelete(sql = "UPDATE ORDER_ADDRESS SET is_deleted = 1 WHERE id = ?", check = ResultCheckStyle.COUNT)
+@SQLDelete(sql = "UPDATE ORDER_ADDRESS SET is_deleted = 1 WHERE id = ?", verify = Expectation.RowCount.class)
 public class OrderAddress {
     @Id
     @GeneratedValue(strategy = GenerationType.IDENTITY)

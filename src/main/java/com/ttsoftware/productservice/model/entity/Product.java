@@ -2,9 +2,9 @@ package com.ttsoftware.productservice.model.entity;
 
 import jakarta.persistence.*;
 import lombok.*;
-import org.hibernate.annotations.ResultCheckStyle;
+import org.hibernate.jdbc.Expectation;
 import org.hibernate.annotations.SQLDelete;
-import org.hibernate.annotations.Where;
+import org.hibernate.annotations.SQLRestriction;
 
 import java.time.LocalDateTime;
 import java.util.List;
@@ -13,9 +13,9 @@ import java.util.List;
 @Setter
 @Entity
 @NoArgsConstructor
-@Where(clause = "is_deleted = 0")
+@SQLRestriction("is_deleted = 0")
 @Table(name = "PRODUCT", schema = "TOPTANCICEK")
-@SQLDelete(sql = "UPDATE product SET is_deleted = 1 WHERE id = ?", check = ResultCheckStyle.COUNT)
+@SQLDelete(sql = "UPDATE product SET is_deleted = 1 WHERE id = ?", verify = Expectation.RowCount.class)
 public class Product {
     @Id
     @GeneratedValue(strategy = GenerationType.IDENTITY)

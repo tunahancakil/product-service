@@ -41,3 +41,8 @@ bin/
 
 ### Mac OS ###
 .DS_Store
+/target/
+.env*
+*.pem
+*.key
+/secrets/

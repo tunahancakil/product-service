@@ -3,9 +3,9 @@ package com.ttsoftware.productservice.model.entity;
 import com.ttsoftware.productservice.model.enums.OrderStatusEnum;
 import jakarta.persistence.*;
 import lombok.*;
-import org.hibernate.annotations.ResultCheckStyle;
+import org.hibernate.jdbc.Expectation;
 import org.hibernate.annotations.SQLDelete;
-import org.hibernate.annotations.Where;
+import org.hibernate.annotations.SQLRestriction;
 
 import java.math.BigDecimal;
 import java.time.LocalDateTime;
@@ -15,9 +15,9 @@ import java.util.List;
 @Setter
 @Entity
 @NoArgsConstructor
-@Where(clause = "is_deleted = 0")
+@SQLRestriction("is_deleted = 0")
 @Table(name = "ORDERS", schema = "TOPTANCICEK")
-@SQLDelete(sql = "UPDATE orders SET is_deleted = 1 WHERE id = ?", check = ResultCheckStyle.COUNT)
+@SQLDelete(sql = "UPDATE orders SET is_deleted = 1 WHERE id = ?", verify = Expectation.RowCount.class)
 public class Order {
     @Id
     @GeneratedValue(strategy = GenerationType.IDENTITY)

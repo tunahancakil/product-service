@@ -4,9 +4,9 @@ import jakarta.persistence.*;
 import lombok.Data;
 import lombok.Generated;
 import lombok.NoArgsConstructor;
-import org.hibernate.annotations.ResultCheckStyle;
+import org.hibernate.jdbc.Expectation;
 import org.hibernate.annotations.SQLDelete;
-import org.hibernate.annotations.Where;
+import org.hibernate.annotations.SQLRestriction;
 
 import java.math.BigDecimal;
 import java.time.LocalDateTime;
