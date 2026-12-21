@@ -4,16 +4,16 @@ import jakarta.persistence.*;
 import lombok.Data;
 import lombok.Generated;
 import lombok.NoArgsConstructor;
-import org.hibernate.annotations.ResultCheckStyle;
+import org.hibernate.jdbc.Expectation;
 import org.hibernate.annotations.SQLDelete;
-import org.hibernate.annotations.Where;
+import org.hibernate.annotations.SQLRestriction;
 
 @Data
 @Entity
 @NoArgsConstructor
-@Where(clause = "is_deleted = 0")
+@SQLRestriction("is_deleted = 0")
 @Table(name = "SUBCATEGORY", schema = "TOPTANCICEK")
-@SQLDelete(sql = "UPDATE subcategory SET is_deleted = 1 WHERE id = ?", check = ResultCheckStyle.COUNT)
+@SQLDelete(sql = "UPDATE subcategory SET is_deleted = 1 WHERE id = ?", verify = Expectation.RowCount.class)
 public class SubCategory {
     @Id
     @GeneratedValue(strategy = GenerationType.IDENTITY)

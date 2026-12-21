@@ -4,11 +4,11 @@ spring:
   jpa:
     hibernate:
       ddl-auto: none
-    show-sql: true
+    show-sql: false
   datasource:
-    url: jdbc:mysql://46.101.114.176:3306/TOPTANCICEK
-    username: toptancicek
-    password: Toptancicek123+
+    url: jdbc:mysql://10.114.0.4:3306/TOPTANCICEK?sslMode=REQUIRED
+    username: ${DB_USERNAME}
+    password: ${DB_PASSWORD}
     driver-class-name: com.mysql.cj.jdbc.Driver
     hikari:
       auto-commit: true
@@ -18,13 +18,11 @@ spring:
       maximumPoolSize: 3
       minimumIdle: 5
   liquibase:
-    enabled: true
+    enabled: false
     change-log: classpath:db/changelog/test/changelog-master.yml
-
 server:
   port: 8082
-
 feign:
   communication:
     name: communication-service
-    url: http://165.232.76.29:8081
+    url: ${COMMUNICATION_URL:http://127.0.0.1:8081}

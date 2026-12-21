@@ -18,7 +18,7 @@ public class SecurityConfig {
                 .authorizeHttpRequests(authorize -> authorize
                         .requestMatchers(HttpMethod.GET, "/api/**").permitAll()
                         .requestMatchers(
-                                "api/banner/**",
+                                "/api/banner/**",
                                 "/api/product/**",
                                 "/api/order/**",
                                 "/api/category/**",
